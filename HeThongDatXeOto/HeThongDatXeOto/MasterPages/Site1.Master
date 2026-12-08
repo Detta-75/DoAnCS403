@@ -1,0 +1,140 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.Master.cs" Inherits="HeThongDatXeOto.MasterPages.Site1" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DKD - Hệ Thống Cho Thuê Xe Ô Tô</title>
+    <!-- Favicon SVG inline từ logo DKD, không dùng file ảnh -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D4ED8'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='22' font-weight='800' letter-spacing='1' fill='%23FFFFFF'%3EDKD%3C/text%3E%3C/svg%3E" />
+    <link runat="server" rel="stylesheet" href="~/Styles/site.css?v=5" />
+    <link runat="server" rel="stylesheet" href="~/Styles/chat-ai.css?v=4" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body id="bodyKH" runat="server">
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManagerKH" runat="server" ScriptMode="Release" LoadScriptsBeforeUI="false" />
+        <!-- HEADER KHÁCH HÀNG -->
+        <header id="headerKH" class="header-kh">
+            <div class="khung-chinh header-kh-inner">
+                <!-- Logo DKD vẽ bằng SVG inline -->
+                <a href='<%= ResolveUrl("~/KH/TrangChu.aspx") %>' class="logo-dkd" aria-label="DKD Trang chủ">
+                    <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                        <rect width="44" height="44" rx="11" fill="#1D4ED8" />
+                        <path d="M9 13H35" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round" opacity="0.55" />
+                        <text x="22" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8">DKD</text>
+                        <path d="M13 34H31" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span class="logo-dkd-text">
+                        <span class="logo-dkd-ten">DKD</span>
+                        <span class="logo-dkd-phu">Cho thuê xe ô tô</span>
+                    </span>
+                </a>
+
+                <!-- Menu chính -->
+                <nav id="menuChinhKH" class="menu-chinh">
+                    <a id="lnkTrangChu" runat="server" href="~/KH/TrangChu.aspx" class="menu-link">Trang chủ</a>
+                    <a id="lnkLichSu" runat="server" href="~/KH/LichSuThue.aspx" class="menu-link">Đơn của tôi</a>
+                    <a id="lnkGioiThieu" runat="server" href="~/KH/GioiThieu.aspx" class="menu-link">Giới thiệu</a>
+                    <a id="lnkChinhSach" runat="server" href="~/KH/ChinhSach.aspx" class="menu-link">Chính sách</a>
+                    <a id="lnkLienHe" runat="server" href="~/KH/LienHe.aspx" class="menu-link">Liên hệ</a>
+                    <a id="lnkQuanTri" runat="server" href="~/Admin/AdminThongKe.aspx" class="menu-link" visible="false">Quản trị</a>
+                </nav>
+
+                <!-- Khu vực tài khoản -->
+                <div class="header-actions">
+                    <asp:Panel ID="pnlChuaDangNhap" runat="server" CssClass="header-actions">
+                        <a href='<%= ResolveUrl("~/KH/DangNhap.aspx") %>' class="btn btn-vien btn-nho">Đăng nhập</a>
+                        <a href='<%= ResolveUrl("~/KH/DangKy.aspx") %>' class="btn btn-chinh btn-nho">Đăng ký</a>
+                    </asp:Panel>
+
+                    <asp:Panel ID="pnlDaDangNhap" runat="server" Visible="false" CssClass="header-actions">
+                        <a href='<%= ResolveUrl("~/KH/HoSoCaNhan.aspx") %>' class="nguoi-dung-pill" title="Hồ sơ cá nhân">
+                            <span class="avatar-chu"><asp:Literal ID="litChuCaiDau" runat="server" /></span>
+                            <span class="ten-nguoi-dung-an"><asp:Literal ID="litHoTenNguoiDung" runat="server" /></span>
+                        </a>
+                        <asp:LinkButton ID="btnDangXuat" runat="server" CssClass="btn btn-vien btn-nho" OnClick="btnDangXuat_Click" CausesValidation="false">Đăng xuất</asp:LinkButton>
+                    </asp:Panel>
+
+                    <button type="button" id="btnMenuMobile" class="nut-menu-mobile" aria-label="Mở menu">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- BANNER TRÀN VIỀN (NẾU TRANG CÓ SỬ DỤNG) -->
+        <asp:ContentPlaceHolder ID="HeroContent" runat="server" />
+
+        <!-- NỘI DUNG TỪNG TRANG -->
+        <main class="noi-dung-trang">
+            <div class="khung-chinh">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </div>
+        </main>
+
+        <!-- FOOTER KHÁCH HÀNG -->
+        <footer class="footer-kh">
+            <div class="khung-chinh">
+                <div class="footer-luoi">
+                    <div>
+                        <a href='<%= ResolveUrl("~/KH/TrangChu.aspx") %>' class="logo-dkd" style="margin-bottom: 12px;">
+                            <svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect width="44" height="44" rx="10" fill="#1D4ED8" />
+                                <text x="22" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8">DKD</text>
+                            </svg>
+                            <span class="logo-dkd-text">
+                                <span class="logo-dkd-ten">DKD</span>
+                                <span class="logo-dkd-phu">Cho thuê xe ô tô tự lái</span>
+                            </span>
+                        </a>
+                        <p style="margin: 8px 0 0;">Dịch vụ cho thuê xe ô tô đời mới, thủ tục minh bạch, giao nhận nhanh chóng tại TP. Đà Nẵng.</p>
+                    </div>
+
+                    <div>
+                        <h4 class="footer-tieu-de">Khám phá</h4>
+                        <ul class="footer-ds">
+                            <li><a href='<%= ResolveUrl("~/KH/TrangChu.aspx") %>'>Danh sách xe</a></li>
+                            <li><a href='<%= ResolveUrl("~/KH/GioiThieu.aspx") %>'>Về DKD</a></li>
+                            <li><a href='<%= ResolveUrl("~/KH/ChinhSach.aspx") %>'>Chính sách thuê xe</a></li>
+                            <li><a href='<%= ResolveUrl("~/KH/LienHe.aspx") %>'>Liên hệ &amp; Bản đồ</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="footer-tieu-de">Tài khoản</h4>
+                        <ul class="footer-ds">
+                            <li><a href='<%= ResolveUrl("~/KH/HoSoCaNhan.aspx") %>'>Hồ sơ cá nhân</a></li>
+                            <li><a href='<%= ResolveUrl("~/KH/LichSuThue.aspx") %>'>Lịch sử thuê xe</a></li>
+                            <li><a href='<%= ResolveUrl("~/KH/DangNhap.aspx") %>'>Đăng nhập</a></li>
+                            <li><a href='<%= ResolveUrl("~/KH/DangKy.aspx") %>'>Đăng ký thành viên</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="footer-tieu-de">Điểm nhận xe chính</h4>
+                        <ul class="footer-ds">
+                            <li>254 Nguyễn Văn Linh, P. Thạc Gián, Quận Thanh Khê, TP. Đà Nẵng</li>
+                            <li>Hotline: <strong>1900 6868</strong></li>
+                            <li>Email: hotro@dkdcar.vn</li>
+                            <li>Giờ làm việc: 07:00 – 21:00 hằng ngày</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-ban-quyen">
+                    <span>&copy; <%= DateTime.Now.Year %> DKD Car Rental. Bảo lưu mọi quyền.</span>
+                    <span>Hệ thống cho thuê xe ô tô trực tuyến</span>
+                </div>
+            </div>
+        </footer>
+    </form>
+
+    <script src='<%= ResolveUrl("~/Scripts/main.js?v=4") %>'></script>
+    <asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
+</body>
+</html>

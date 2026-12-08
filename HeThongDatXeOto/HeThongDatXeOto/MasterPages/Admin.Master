@@ -1,0 +1,127 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="HeThongDatXeOto.MasterPages.Admin" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DKD Quản Trị - Hệ Thống Cho Thuê Xe Ô Tô</title>
+    <!-- Favicon SVG inline từ logo DKD -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D4ED8'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Segoe UI,Arial,sans-serif' font-size='22' font-weight='800' letter-spacing='1' fill='%23FFFFFF'%3EDKD%3C/text%3E%3C/svg%3E" />
+    <link runat="server" rel="stylesheet" href="~/Styles/site.css?v=5" />
+    <link runat="server" rel="stylesheet" href="~/Styles/admin.css?v=5" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="formAdmin" runat="server">
+        <asp:ScriptManager ID="ScriptManagerAdmin" runat="server" ScriptMode="Release" LoadScriptsBeforeUI="false" />
+        <div id="adminOverlay" class="admin-overlay"></div>
+
+        <div class="admin-layout">
+            <!-- SIDEBAR QUẢN TRỊ -->
+            <aside id="adminSidebar" class="admin-sidebar">
+                <div class="admin-sidebar-header">
+                    <a href='<%= ResolveUrl("~/Admin/AdminThongKe.aspx") %>' class="logo-dkd">
+                        <svg width="38" height="38" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect width="44" height="44" rx="10" fill="#1D4ED8" />
+                            <path d="M9 13H35" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round" opacity="0.55" />
+                            <text x="22" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="0.8">DKD</text>
+                            <path d="M13 34H31" stroke="#BFDBFE" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <span class="logo-dkd-text">
+                            <span class="logo-dkd-ten">DKD</span>
+                            <span class="logo-dkd-phu">Trang quản trị</span>
+                        </span>
+                    </a>
+                </div>
+
+                <nav class="admin-sidebar-menu">
+                    <div class="admin-nhom-label">Vận hành</div>
+
+                    <a id="lnkThongKe" runat="server" href="~/Admin/AdminThongKe.aspx" class="admin-nav-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10" />
+                            <line x1="12" y1="20" x2="12" y2="4" />
+                            <line x1="6" y1="20" x2="6" y2="14" />
+                        </svg>
+                        <span>Thống kê &amp; Báo cáo</span>
+                    </a>
+
+                    <a id="lnkKhoXe" runat="server" href="~/Admin/AdminKhoXe.aspx" class="admin-nav-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 17H3a1 1 0 0 1-1-1v-4l2.3-5.2A2 2 0 0 1 6.1 5.5h11.8a2 2 0 0 1 1.8 1.3L22 12v4a1 1 0 0 1-1 1h-2" />
+                            <circle cx="7.5" cy="17.5" r="2.5" />
+                            <circle cx="16.5" cy="17.5" r="2.5" />
+                        </svg>
+                        <span>Quản lý kho xe</span>
+                    </a>
+
+                    <a id="lnkDonHang" runat="server" href="~/Admin/AdminDonHang.aspx" class="admin-nav-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                            <line x1="8" y1="10" x2="16" y2="10" />
+                            <line x1="8" y1="14" x2="14" y2="14" />
+                        </svg>
+                        <span>Quản lý đơn hàng</span>
+                    </a>
+
+                    <div class="admin-nhom-label" style="margin-top: 10px;">Người dùng</div>
+
+                    <a id="lnkKhachHang" runat="server" href="~/Admin/AdminKhachHang.aspx" class="admin-nav-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <span>Quản lý khách hàng</span>
+                    </a>
+
+                    <a id="lnkDanhGia" runat="server" href="~/Admin/AdminDanhGia.aspx" class="admin-nav-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                        </svg>
+                        <span>Quản lý đánh giá</span>
+                    </a>
+                </nav>
+
+                <div class="admin-sidebar-footer">
+                    <a href='<%= ResolveUrl("~/KH/TrangChu.aspx") %>' class="btn btn-vien btn-nho btn-rong">Xem trang khách</a>
+                    <asp:LinkButton ID="btnDangXuatAdmin" runat="server" CssClass="btn btn-nguy-hiem btn-nho btn-rong" OnClick="btnDangXuatAdmin_Click" CausesValidation="false">Đăng xuất</asp:LinkButton>
+                </div>
+            </aside>
+
+            <!-- VÙNG NỘI DUNG BÊN PHẢI -->
+            <div class="admin-main">
+                <header class="admin-topbar">
+                    <div class="admin-topbar-trai">
+                        <button type="button" id="btnSidebarMobile" class="nut-sidebar-mobile" aria-label="Mở thanh điều hướng">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <line x1="3" y1="6" x2="21" y2="6" />
+                                <line x1="3" y1="12" x2="21" y2="12" />
+                                <line x1="3" y1="18" x2="21" y2="18" />
+                            </svg>
+                        </button>
+                        <strong style="font-size: 16px;">
+                            <asp:ContentPlaceHolder ID="PageTitleContent" runat="server">Bảng điều khiển</asp:ContentPlaceHolder>
+                        </strong>
+                    </div>
+
+                    <div class="admin-topbar-phai">
+                        <span class="nguoi-dung-pill">
+                            <span class="avatar-chu"><asp:Literal ID="litChuCaiAdmin" runat="server" /></span>
+                            <span><asp:Literal ID="litHoTenAdmin" runat="server" /></span>
+                        </span>
+                    </div>
+                </header>
+
+                <main class="admin-content">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </main>
+            </div>
+        </div>
+    </form>
+
+    <script src='<%= ResolveUrl("~/Scripts/main.js?v=4") %>'></script>
+    <asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
+</body>
+</html>
